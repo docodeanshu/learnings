@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+</head>
+<body>
+<h1>This is a simple weather interFace!</h1>
+<Input type="text" placeholder="Enter your location" id="location">
+</Input>
+<br>
+<button id="button">Find Weather</button>
+
+<div>
+    <h3 id = "location-name">Canada,Ontario - toronto</h3>
+    <h6 id="localtime">Localtime</h6>
+    <p id="chance">Chance of Rain: -%</p>
+    <p id="temperature">temperature</p>
+</div>
+<script >
+    const element = document.getElementById("button");
+const locationInput = document.getElementById("location");
+const locationName = document.getElementById("location-name");
+const localtime = document.getElementById("localtime");
+const chance = document.getElementById("chance");
+const temperature = document.getElementById("temperature");
+
+async function getWeather(local){
+    const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=edfbbc955945467595683907260112&q=${local}`);
+    return await response.json();
+}
+
+element.addEventListener("click", async ()=>{
+    const value = locationInput.value;
+    const result = await getWeather(value);
+    locationName.innerText = `${result.location.name}, ${result.location.region} - ${result.location.country}`;
+    localtime.innerText = `Local Time: ${result.location.localtime}`;
+    chance.innerText = `ChanceOfRain: ${result.current.chance_of_rain}%`;
+    temperature.innerText = `Temperature: ${result.current.temp_c}°C`;
+    console.log(result);
+});
+</script>
+
+
+</body>
+</html>
