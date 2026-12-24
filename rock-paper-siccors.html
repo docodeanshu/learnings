@@ -22,82 +22,104 @@
             background-color: white;
             color: black;
         }
-        #sicssor{
+        #scissors{
             background-color: grey;
             color: white;
         }   
     </style>
 </head>
 <body>
-    <button onclick="computer();
-    const computerMove = computer();
-    if(computerMove === 'rock'){
-        let result = 'tie';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    else if(computerMove === 'paper'){
-        let result = 'lose';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    else if(computerMove === 'sicssor'){
-        let result = 'win';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
+    <button onclick="computer1('rock');" class="btn" id="rock">Rock</button>
+    <button onclick="computer1('paper');" class="btn" id="paper">paper</button>
+    <button onclick="computer1('scissors');" class="btn" id="scissors">Scissors</button>
+    <button onclick="
+    score.win = 0;
+    score.lose = 0;
+    score.tie = 0;" class = "btn" >Reset</button>
     
-    
-    " class="btn" id="rock">Rock</button>
-    <button onclick="computer()
-    if(computerMove === 'paper'){
-        let result = 'tie';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    else if(computerMove === 'rock'){
-        let result = 'win';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    else if(computerMove === 'sicssor'){
-        let result = 'lose';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    
-      
-    
-    
-    
-    
-    " class="btn" id="sicssor">Paper</button>
-    <button onclick="computer()
-    if(computerMove === 'sicssor'){
-        let result = 'win';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    else if(computerMove === 'rock'){
-        let result = 'lose';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    else if(computerMove === 'paper'){
-        let result = 'tie';
-        alert(`Computer Move : ${computerMove} \n Result : ${result}`);
-    }
-    " class="btn" id="paper">Scissors</button>
 
 
 <script>
+      const score = {
+        win : 0,
+        lose : 0,
+        tie : 0
+      }
+
+
+
+    function computer1(playerMove){
+        let result = '';
+        const computerMove = computer();
+        if(playerMove === 'rock'){
+        if( computerMove === 'rock'){
+            result = 'tie';
+            
+        }
+        else if(computerMove === 'paper'){
+            result = 'You lose';
+        }
+        else{
+            result = 'win';
+           
+        }}
+
+         if(playerMove === 'paper'){
+        if( computerMove === 'rock'){
+            result = 'win';
+            
+        }
+        else if(computerMove === 'paper'){
+            result = 'tie';
+        }
+        else{
+            result = 'You lose';
+           
+        }}
+
+         if(playerMove === 'scissors'){
+        if( computerMove === 'rock'){
+            result = 'You lose';
+            
+        }
+        else if(computerMove === 'paper'){
+            result = 'win';
+        }
+        else{
+            result = 'tie';
+           
+        }}
+
+
+        if(result === 'win'){
+            score.win += 1;
+        }
+        else if(result === 'You lose'){
+            score.lose += 1;
+        }
+        else{
+            score.tie += 1;
+        }
+
+         alert(`you chose ${playerMove} and computer chose ${computerMove} so its a ${result}
+         Score : ${score.win} wins, ${score.lose} losses, ${score.tie} ties`);
+
+    }
     function computer()
     {
         let randomNumber = Math.random();
         let result = '';
         if (randomNumber >= 0 && randomNumber <= 1/3){
             computerMove = 'rock';
-           
+            
         }
         else if(randomNumber > 1/3 && randomNumber <= 2/3){
             computerMove = 'paper';
             
-            
+
         }else
         {
-            computerMove = 'sicssor';
+            computerMove = 'scissors';
             
 
 
